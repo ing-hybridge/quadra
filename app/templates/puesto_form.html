@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if p else 'Nuevo' }} puesto — Quadra{% endblock %}
+{% block content %}
+  <h2>{{ 'Editar' if p else 'Nuevo' }} puesto</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Nombre</label>
+    <input name="nombre" value="{{ p.nombre if p else '' }}" required>
+    <label>Descripción</label>
+    <textarea name="descripcion" rows="4">{{ p.descripcion if p else '' }}</textarea>
+    <label>Latitud</label>
+    <input name="lat" type="number" step="any" value="{{ p.lat if p else '' }}" required>
+    <label>Longitud</label>
+    <input name="lng" type="number" step="any" value="{{ p.lng if p else '' }}" required>
+    <label>Foto</label>
+    <input type="file" name="foto" accept="image/*">
+    <div style="margin-top:8px">
+      <button>{{ 'Guardar' if p else 'Crear' }}</button>
+      <a class="secondary" href="{{ url_for('puestos.home') }}" style="padding:8px 12px; border-radius:8px">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Puestos — Quadra{% endblock %}
+{% block content %}
+  <h2>Puestos</h2>
+  {% for p in puestos %}
+    <div class="card" style="margin-bottom:8px">
+      <h3><a href="{{ url_for('puestos.detail_puesto', puesto_id=p.id) }}">{{ p.nombre }}</a></h3>
+      <p class="small">{{ p.descripcion }}</p>
+    </div>
+  {% endfor %}
+{% endblock %}

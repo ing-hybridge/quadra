@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ p.nombre }} — Quadra{% endblock %}
+{% block content %}
+  <div class="card">
+    {% if p.foto_path %}
+      <img class="cover" src="{{ static_upload(p.foto_path) }}" alt="{{ p.nombre }}">
+    {% endif %}
+    <h2>{{ p.nombre }}</h2>
+    <p>{{ p.descripcion or 'Sin descripción' }}</p>
+    <p class="small">Coordenadas: {{ p.lat }}, {{ p.lng }}</p>
+    {% set avg = p.avg_score() %}
+    <p class="small">Promedio: {{ 'N/A' if not avg else ('%.1f'|format(avg)) }}</p>
+
+    {% if current_user.is_authenticated and current_user.id == p.user_id %}
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <a href="{{ url_for('puestos.edit_puesto', puesto_id=p.id) }}"><button>Editar</button></a>
+        <form method="post" action="{{ url_for('puestos.delete_puesto', puesto_id=p.id) }}" onsubmit="return confirm('¿Eliminar?');">
+          <button class="secondary">Eliminar</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Reseñas</h3>
+    {% for r in p.reviews|sort(attribute='created_at', reverse=True) %}
+      <div style="border-top:1px solid #1f2937; padding-top:8px; margin-top:8px">
+        <p class="small">Por usuario #{{ r.user_id }} — {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        {% if r.score %}<p>Calificación: {{ r.score }}/5</p>{% endif %}
+        {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+      </div>
+    {% else %}
+      <p class="small">No hay reseñas aún.</p>
+    {% endfor %}
+    {% if current_user.is_authenticated %}
+      <form method="post" action="{{ url_for('puestos.add_review', puesto_id=p.id) }}" style="margin-top:12px">
+        <label>Calificación (1-5)</label>
+        <input type="number" name="score" min="1" max="5">
+        <label>Comentario</label>
+        <textarea name="comment" rows="3"></textarea>
+        <div style="margin-top:8px"><button>Enviar reseña</button></div>
+      </form>
+    {% else %}
+      <p class="small">Inicia sesión para reseñar.</p>
+    {% endif %}
+  </div>
+{% endblock %}

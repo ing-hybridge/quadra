@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Inicio — Quadra{% endblock %}
+{% block content %}
+  <h2>Inicio</h2>
+  <div class="grid">
+    {% for p in puestos %}
+      <div class="card">
+        {% if p.foto_path %}
+          <img class="cover" src="{{ static_upload(p.foto_path) }}" alt="{{ p.nombre }}">
+        {% endif %}
+        <h3>{{ p.nombre }}</h3>
+        <p class="small">Lat: {{ p.lat }}, Lng: {{ p.lng }}</p>
+        {% set avg = p.avg_score() %}
+        <p class="small">Promedio: {{ 'N/A' if not avg else ('%.1f'|format(avg)) }}</p>
+        <a href="{{ url_for('puestos.detail_puesto', puesto_id=p.id) }}">Ver</a>
+      </div>
+    {% else %}
+      <p>No hay puestos aún.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

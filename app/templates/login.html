@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Entrar — Quadra{% endblock %}
+{% block content %}
+  <h2>Entrar</h2>
+  <form method="post">
+    <label>Usuario</label>
+    <input name="username" required>
+    <label>Contraseña</label>
+    <input type="password" name="password" required>
+    <div style="margin-top:8px">
+      <button>Entrar</button>
+      <a class="small" href="{{ url_for('auth.signup') }}">Crear cuenta</a>
+    </div>
+  </form>
+{% endblock %}

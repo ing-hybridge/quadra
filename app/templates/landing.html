@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Quadra — Descubre puestos{% endblock %}
+{% block content %}
+  <h1>Quadra</h1>
+  <p class="small">Descubre y califica puestos de comida callejera.</p>
+  <div class="grid">
+    {% for p in puestos %}
+      <div class="card">
+        {% if p.foto_path %}
+          <img class="cover" src="{{ static_upload(p.foto_path) }}" alt="{{ p.nombre }}">
+        {% endif %}
+        <h3>{{ p.nombre }}</h3>
+        <p class="small">{{ p.descripcion[:120] }}{% if p.descripcion and p.descripcion|length > 120 %}…{% endif %}</p>
+        <a href="{{ url_for('puestos.detail_puesto', puesto_id=p.id) }}">Ver detalles</a>
+      </div>
+    {% else %}
+      <p>No hay puestos aún.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
